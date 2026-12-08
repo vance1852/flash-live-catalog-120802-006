@@ -12,11 +12,14 @@ module flash_model #(
     reg [23:0] address;
     integer bits_seen, stage_count, timer, control_timer, control_kind;
     integer i, byte_count, write_count;
+    reg [4095:0] storage_image;
     reg [23:0] write_address;
     reg [7:0] write_page [0:63];
     initial begin
         for (i=0; i<SIZE; i=i+1)
             data[i] = 8'hff;
+        if ($value$plusargs("boot_image=%s", storage_image))
+            $readmemh(storage_image, data);
         old_sclk=0;
         old_cs=1;
         armed=0;
